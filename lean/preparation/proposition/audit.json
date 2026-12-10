@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1, an embedding of a four-vertex path cannot exist. At n = 0 the positivity premise excludes the graph.",
+      "clause": "cograph-domain",
+      "conclusion": "Every graph in this domain is subject to the equivalence between adjacency integrality and the cotree criterion.",
+      "definitions": "The emptiness of the type of graph embeddings expresses the absence of any induced copy of the four-vertex path.",
+      "dependencies": "This clause uses Mathlib SimpleGraph, Fin and graph embeddings. Relabelling a finite graph by Fin n preserves adjacency.",
+      "hypotheses": "The finite simple graph and induced-path restriction give precisely the nonempty cograph domain under review.",
+      "nonvacuity": "The one-vertex graph and the disjoint union of two isolated vertices both meet the domain hypotheses.",
+      "quantifiers": "The target quantifies over every natural n and every simple graph on Fin n and then assumes n is positive.",
+      "scope_and_credit": "Section 1.1 gives the induced-path condition and the recursive construction. Definition 3.9 makes the first branch of 14.1 spectral for adjacency.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the one-vertex graph the matrix is zero. For a disconnected graph it is block diagonal after grouping the components.",
+      "clause": "adjacency-eigenvalues",
+      "conclusion": "Existence of a nonzero eigenvector triggers the integer requirement for that eigenvalue. This is the left side of the equivalence.",
+      "definitions": "The matrix entry is one for a pair related by G.Adj and zero otherwise. The equation is the usual matrix-vector eigenvalue equation.",
+      "dependencies": "The graph adjacency supplies the entries. The real spectral theorem for symmetric matrices justifies interpreting the real eigenvalue quantifier as all adjacency eigenvalues.",
+      "hypotheses": "A simple undirected graph makes the resulting real adjacency matrix symmetric and its diagonal zero.",
+      "nonvacuity": "A nonzero vector supported on the lone vertex of the one-vertex graph witnesses eigenvalue zero.",
+      "quantifiers": "For a given graph, every real eigenvalue with a nonzero real eigenvector must equal the real image of an integer.",
+      "scope_and_credit": "Definition 3.9 uses all adjacency eigenvalues and the notation A(G) is given in section 2. The other matrix spectra are separate source questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A leaf represents the single-vertex graph. A node of higher arity can be expanded by repeated applications of union or join.",
+      "clause": "binary-cotree-representation",
+      "conclusion": "The existential criterion requires a tree for the given graph. A tree whose leaves or adjacency differ from the graph cannot witness it.",
+      "definitions": "The constructors are a labelled leaf and two binary operations. In the represents predicate, Nodup and membership enforce a bijection between leaf positions and vertices.",
+      "dependencies": "The leaf list is concatenated at internal nodes. Existence for every finite nonempty cograph follows from the recursive characterization in section 1.1 and requires formal proof.",
+      "hypotheses": "Union retains the internal edges and adds no cross edges. Join additionally admits both orientations of every pair from distinct children.",
+      "nonvacuity": "The union of two differently labelled leaves represents the two isolated vertices, and their join represents the complete graph on two vertices.",
+      "quantifiers": "A tree must cover every vertex exactly once, and its induced relation must agree with adjacency for every ordered pair of vertices.",
+      "scope_and_credit": "The survey describes an alternating cotree. The target uses a binary presentation of the same graph operations and permits adjacent nodes with the same operation after expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the whole cotree has a single leaf, this pair is also the pair at the root.",
+      "clause": "leaf-polynomial-pair",
+      "conclusion": "The leaf recursion yields p = x and q = 1. This fixes the starting pair for all recursive cases.",
+      "definitions": "The first polynomial is the variable X in Polynomial ℤ and the second is the constant one in that ring.",
+      "dependencies": "The constructor is Cotree.leaf. The values use the variable polynomial and the ring unit with no assumptions about later nodes.",
+      "hypotheses": "The branch applies to one labelled leaf. The adjacency graph of the corresponding subtree has a single vertex.",
+      "nonvacuity": "For any graph on Fin 1 a leaf can be labelled by the unique vertex, giving a concrete instance of the rule.",
+      "quantifiers": "For each leaf of any cotree, the recurrence assigns the same polynomial pair independently of its vertex label.",
+      "scope_and_credit": "Section 1.1 starts its construction with the single vertex. The frozen manuscript specifies the base pair for its chosen criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two leaf inputs the union case gives first polynomial x squared and second polynomial twice x.",
+      "clause": "union-polynomial-pair",
+      "conclusion": "Both outputs are needed because any ancestor join can use the second polynomial of this subtree.",
+      "definitions": "The first output is p₁ times p₂. The second is the sum of q₁ times p₂ and p₁ times q₂ in the integer polynomial ring.",
+      "dependencies": "The node recursively calls polynomials on each child. The identification of the first output with a block diagonal characteristic polynomial belongs to the proof.",
+      "hypotheses": "The node is marked disjoint union. For a representing tree the child leaf sets are disjoint and there are no edges between them.",
+      "nonvacuity": "A two-vertex edgeless graph has the requisite union of two differently labelled leaves.",
+      "quantifiers": "The formula applies to every union node and takes the ordered polynomial pairs of its left and right child trees.",
+      "scope_and_credit": "Disjoint union appears in the survey construction. The frozen manuscript supplies the two polynomial outputs for the arithmetic criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Joining two leaves gives first polynomial x squared minus one and second polynomial twice x plus two.",
+      "clause": "join-polynomial-pair",
+      "conclusion": "The correction terms for a join affect both polynomials. The first polynomial at the root is the one tested for divisibility.",
+      "definitions": "The first output subtracts q₁ times q₂ from p₁ times p₂. The second adds twice q₁ times q₂ to the two mixed terms.",
+      "dependencies": "The recursive values and the all-ones cross blocks for adjacency enter the proof of the characteristic-polynomial identity.",
+      "hypotheses": "The node is marked join. For a representing tree the children have disjoint vertex sets with all cross edges inserted.",
+      "nonvacuity": "The complete graph on two vertices is represented by a join of its two labelled leaves.",
+      "quantifiers": "The formula applies to every join node and takes both recursive polynomial pairs in the order of the children.",
+      "scope_and_credit": "Join is one of the constructions in section 1.1. The frozen manuscript specifies the pair recurrence used at a join.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the inclusive index range consists of zero, making the bound polynomial X.",
+      "clause": "integer-root-bound-product",
+      "conclusion": "Every factor X minus the constant polynomial for k is present, and the complete product is raised to the nth power.",
+      "definitions": "The factor index runs over all integers in the closed interval with endpoints −(n−1) and n−1.",
+      "dependencies": "The eigenvalue bound by n−1 comes from the number of possible nonzero entries in an adjacency row. The exponent n covers multiplicities up to the matrix size.",
+      "hypotheses": "The divisibility relation lies in Polynomial ℤ. The index bound is computed after casting n to ℤ, so negative indices are present.",
+      "nonvacuity": "For n = 2 the indices are −1, 0 and 1. The divisibility test accepts the first polynomial of the two-vertex join.",
+      "quantifiers": "The bound polynomial is defined for every natural n. The criterion uses it for a positive graph order.",
+      "scope_and_credit": "The product is part of the chosen cotree criterion. The source question asks for a characterization and leaves the choice of arithmetic test open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-vertex graph satisfies both sides. Disconnected graphs enter through union and their adjacency spectra combine component by component.",
+      "clause": "integrality-equivalence",
+      "conclusion": "The forward implication supplies a representing tree passing divisibility. The reverse implication turns any such witness into integrality of every adjacency eigenvalue.",
+      "definitions": "The tree must represent G in the sense of full label coverage, distinct leaf labels, and agreement of adjacency. The first polynomial is selected from the root pair.",
+      "dependencies": "The proof must identify p_T with the adjacency characteristic polynomial, bound the integer roots, account for multiplicity, and read a divisor root in the reverse direction.",
+      "hypotheses": "The tree representation and divisibility are conjuncts of the same existential witness. The graph premises apply to the whole equivalence.",
+      "nonvacuity": "The one-vertex graph supplies a leaf whose first polynomial is X, which divides the n = 1 product.",
+      "quantifiers": "For every graph meeting the domain hypotheses, the right side existentially quantifies over a binary tree on exactly the graph vertex type.",
+      "scope_and_credit": "This two-way criterion addresses the first sentence of Open Problem 14.1. Theorems 3.10 and 3.11 have the respective balanced-tree and particular-family scopes stated in the manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9fcec426fc82d5d1467d7ae01eb3f1a62febbf6676192ea74efa914cf820b7e3",
+  "repository": "lean4human/L4H-20261210-142544-ECD8-MannaMandalTuraCographAdjacencyIntegrality",
+  "reviewer_operation": "site-review-BJfEaklxk0sYdTzJtjLa2jf7C3LFwe8Kywcn_aLqfns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Open Problem 14.1 asks for a necessary and sufficient characterization of adjacency-integral cographs. The clauses cover the nonempty induced-P4-free domain, all adjacency eigenvalues, cotree representation, the base and both internal recursion rules, the integer root product and the two implications. Connected and disconnected cographs are covered through the block diagonal adjacency of a disjoint union. The empty case is explicitly separated. The subsequent Laplacian, Seidel, distance and distance signless Laplacian branches have distinct scope.",
+  "source_digest": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98",
+  "target_id": "proposition"
+}

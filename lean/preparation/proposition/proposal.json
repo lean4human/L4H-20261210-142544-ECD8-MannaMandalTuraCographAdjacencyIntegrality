@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite nonempty cograph on $n$ vertices. Give a necessary and sufficient characterization of the cographs whose adjacency eigenvalues are all integers. Prove the following criterion in terms of the cotree.",
+      "id": "cograph-domain",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n    IsEmpty (SimpleGraph.Embedding (SimpleGraph.pathGraph 4) G) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cograph is a finite simple undirected graph with no induced path $P_4$ on four vertices. Its adjacency matrix $A(G)$ has entry $1$ at an adjacent pair and $0$ elsewhere. Every eigenvalue is real because $A(G)$ is symmetric. The quantifier includes both connected and disconnected cographs. In a disconnected graph, the adjacency matrix is block diagonal over the connected components.",
+      "id": "adjacency-eigenvalues",
+      "lean_fragment": "noncomputable def MannaMandalTuraCographAdjacencyIntegrality.adjacencyMatrix {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact fun u v => if G.Adj u v then 1 else 0\n\ndef MannaMandalTuraCographAdjacencyIntegrality.adjacencyIntegral {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ lam : ℝ, (∃ v : Fin n → ℝ, v ≠ 0 ∧\n      (MannaMandalTuraCographAdjacencyIntegrality.adjacencyMatrix G).mulVec v = lam • v) →\n    ∃ k : ℤ, lam = (k : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use a binary presentation of a cotree. Each vertex of $G$ labels exactly one leaf. A disjoint-union node puts no edges between the two child graphs. A join node inserts all edges between the two child graphs. Any node with more than two children can be expressed by repeated applications of its operation. If the empty graph is included, its adjacency spectrum is empty and hence integral.",
+      "id": "binary-cotree-representation",
+      "lean_fragment": "inductive MannaMandalTuraCographAdjacencyIntegrality.Cotree (V : Type) where\n  | leaf (v : V)\n  | union (left right : MannaMandalTuraCographAdjacencyIntegrality.Cotree V)\n  | join (left right : MannaMandalTuraCographAdjacencyIntegrality.Cotree V)\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → List V\n  | .leaf v => [v]\n  | .union left right =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves left ++\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves right\n  | .join left right =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves left ++\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves right\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → V → V → Prop\n  | .leaf _, _, _ => False\n  | .union left right, u, v =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj left u v ∨\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj right u v\n  | .join left right, u, v =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj left u v ∨\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj right u v ∨\n        (u ∈ left.leaves ∧ v ∈ right.leaves) ∨\n        (u ∈ right.leaves ∧ v ∈ left.leaves)\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.represents {V : Type}\n    (tree : MannaMandalTuraCographAdjacencyIntegrality.Cotree V) (G : SimpleGraph V) : Prop :=\n  tree.leaves.Nodup ∧ (∀ v, v ∈ tree.leaves) ∧\n    (∀ u v, G.Adj u v ↔ tree.adj u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a cotree $T$ of $G$, compute a pair $(p_T,q_T)\\in\\mathbb{Z}[x]^2$ from the leaves up. A leaf has pair $(x,1)$.",
+      "id": "leaf-polynomial-pair",
+      "lean_fragment": "def MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → Polynomial ℤ × Polynomial ℤ\n  | .leaf _ => (Polynomial.X, 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(p_1p_2,\\ q_1p_2+p_1q_2), & \\text{disjoint union},\\\\",
+      "id": "union-polynomial-pair",
+      "lean_fragment": "  | .union left right =>\n      let (p₁, q₁) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials left\n      let (p₂, q₂) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials right\n      (p₁ * p₂, q₁ * p₂ + p₁ * q₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(p_1p_2-q_1q_2,\\ q_1p_2+p_1q_2+2q_1q_2), & \\text{join}.",
+      "id": "join-polynomial-pair",
+      "lean_fragment": "  | .join left right =>\n      let (p₁, q₁) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials left\n      let (p₂, q₂) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials right\n      (p₁ * p₂ - q₁ * q₂, q₁ * p₂ + p₁ * q₂ + 2 * q₁ * q₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{in }\\mathbb{Z}[x].\n$$",
+      "id": "integer-root-bound-product",
+      "lean_fragment": "def MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial (n : ℕ) :\n    Polynomial ℤ :=\n  let bound : ℤ := (n : ℤ) - 1\n  (Finset.prod (Finset.Icc (-bound) bound)\n    (fun k => Polynomial.X - Polynomial.C k)) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Writing $(p_T,q_T)$ for the pair at the root, prove that $G$ is adjacency-integral if and only if it has a cotree $T$ satisfying\n$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{in }\\mathbb{Z}[x].\n$$",
+      "id": "integrality-equivalence",
+      "lean_fragment": "    (MannaMandalTuraCographAdjacencyIntegrality.adjacencyIntegral G ↔\n      ∃ tree : MannaMandalTuraCographAdjacencyIntegrality.Cotree (Fin n),\n        tree.represents G ∧\n          tree.polynomials.1 ∣ MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3660d5af408f36a78b76bea404a33c94e7c88c78",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives an explicit cotree recurrence in the integer polynomial ring and asks for a two-way divisibility criterion. It covers arbitrary finite nonempty cographs, including disjoint unions.",
+      "credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the question in the first sentence of Open Problem 14.1. Allem and Tura supplied the sufficient balanced-cotree condition in Theorem 3.10. Chin, Flórez and Mukherjee supplied the family-specific criterion in Theorem 3.11. The recursive divisibility formulation is the formulation used by this Lean target.",
+      "motivation": "The survey asks how to recognize precisely the cographs whose adjacency eigenvalues are integers. The balanced cotrees cited there provide a sufficient condition for one family.",
+      "statement": "Let $G$ be a finite nonempty cograph on $n$ vertices. Give a necessary and sufficient characterization of the cographs whose adjacency eigenvalues are all integers. Prove the following criterion in terms of the cotree.\n\nFor a cotree $T$ of $G$, compute a pair $(p_T,q_T)\\in\\mathbb{Z}[x]^2$ from the leaves up. A leaf has pair $(x,1)$. If the children of an internal node have pairs $(p_1,q_1)$ and $(p_2,q_2)$, the pair at that node is\n$$\n\\begin{cases}\n(p_1p_2,\\ q_1p_2+p_1q_2), & \\text{disjoint union},\\\\\n(p_1p_2-q_1q_2,\\ q_1p_2+p_1q_2+2q_1q_2), & \\text{join}.\n\\end{cases}\n$$\nWriting $(p_T,q_T)$ for the pair at the root, prove that $G$ is adjacency-integral if and only if it has a cotree $T$ satisfying\n$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{in }\\mathbb{Z}[x].\n$$",
+      "title": "Adjacency-integral cographs (Manna–Mandal–Tura, Open Problem 14.1)"
+    },
+    "zh": {
+      "contribution": "冻结目标在整数多项式环上给出显式的二叉 cotree 递推，并要求证明整除判据的两个方向。量词覆盖有限非空余图及其无交并。",
+      "credit": "Pallabi Manna、Santanu Mandal 与 Fernando C. Tura 在开放问题 14.1 首句提出一般刻画问题。定理 3.10 的平衡 cotree 充分条件归于 Allem 与 Tura，定理 3.11 的特定图族判据归于 Chin、Flórez 与 Mukherjee。递归整除是本 Lean 目标采用的表述。",
+      "motivation": "综述询问如何精确识别邻接特征值全为整数的余图。论文所引的平衡 cotree 定理给出一个图族的充分条件。",
+      "statement": "设 $G$ 是有 $n$ 个顶点的有限非空余图。给出邻接特征值全为整数的余图的充要刻画，并证明以下cotree 判据。\n\n对 $G$ 的一棵 cotree $T$，从叶向根计算多项式对 $(p_T,q_T)\\in\\mathbb{Z}[x]^2$。叶的多项式对为 $(x,1)$。若某内部节点的两个子节点对应 $(p_1,q_1)$ 和 $(p_2,q_2)$，则该节点对应\n$$\n\\begin{cases}\n(p_1p_2,\\ q_1p_2+p_1q_2), & \\text{无交并},\\\\\n(p_1p_2-q_1q_2,\\ q_1p_2+p_1q_2+2q_1q_2), & \\text{连接}.\n\\end{cases}\n$$\n以 $(p_T,q_T)$ 表示根节点的多项式对。证明 $G$ 邻接整谱当且仅当 $G$ 有一棵 cotree $T$ 满足\n$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{在 }\\mathbb{Z}[x]\\text{ 中}.\n$$",
+      "title": "邻接整谱余图的刻画（Manna–Mandal–Tura 开放问题 14.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142544-ECD8-MannaMandalTuraCographAdjacencyIntegrality",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the cotree is a leaf, both the first polynomial and the root bound polynomial are x, and the adjacency eigenvalue is zero. The frozen n > 0 restriction leaves the empty graph as the separately noted vacuous spectral case.",
+    "correspondence": {
+      "conclusion": "Adjacency integrality is equivalent to the existence of a representing cotree whose first recursively computed integer polynomial divides the displayed product raised to n.",
+      "correspondence": "Binary expansion preserves the union and join graph operations from the survey. The recurrence provides a way to compute the polynomial used in the divisibility test from the cotree alone. Its identification with the adjacency characteristic polynomial belongs to the proof.",
+      "definitions": "The survey defines cographs by induced P4 exclusion and by union and join. The target encodes these constructions with labelled binary trees and uses the real 0–1 adjacency matrix.",
+      "hypotheses": "For every positive natural n and simple graph on Fin n, the only graph hypothesis is the absence of an induced four-vertex path. The adjacency criterion accommodates disconnected graphs by disjoint union.",
+      "reviewer": "site-review-BJfEaklxk0sYdTzJtjLa2jf7C3LFwe8Kywcn_aLqfns",
+      "scope": "The target addresses the adjacency-integrality branch of the first sentence. The later questions use Laplacian, distance Laplacian, Seidel, ordinary distance or distance signless Laplacian spectra.",
+      "source_statement": "arXiv:2611.06981v1, printed page 22, asks in Open Problem 14.1 for a necessary and sufficient characterization of integral cographs. Definition 3.9 specifies adjacency eigenvalues."
+    },
+    "dependencies": "The graph premises use Mathlib simple graphs and their induced embeddings. The criterion uses real matrices and integer polynomials. A proof needs cotree existence, the characteristic-polynomial identity, the spectral radius bound, and the two divisibility implications.",
+    "domains": "The graph is finite, simple and undirected. The vertex labels range over Fin n, the eigenvalue and eigenvector entries are real, and the two recursively computed polynomials and divisibility witness are over the integers.",
+    "nonvacuity": "The one-vertex graph has no induced four-vertex path. Two isolated vertices also satisfy the graph premise and can be represented by a union that gives first polynomial x squared.",
+    "preparer": "site-publication-3660d5af408f36a78b76bea404a33c94e7c88c78",
+    "reviewer": "site-review-BJfEaklxk0sYdTzJtjLa2jf7C3LFwe8Kywcn_aLqfns",
+    "source_sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98",
+    "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal",
+      "Fernando C. Tura"
+    ],
+    "locator": "§14, Open Problem 14.1, first sentence, printed p. 22.",
+    "path": "README.md",
+    "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the general classification. Allem and Tura established the sufficient balanced-cotree condition cited as Theorem 3.10. Chin, Flórez and Mukherjee gave the family-specific criterion cited as Theorem 3.11.",
+    "revision": "3660d5af408f36a78b76bea404a33c94e7c88c78",
+    "sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98"
+  },
+  "source_digest": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98",
+  "sources": {
+    "README.md": {
+      "sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A binary presentation of a cotree, with a vertex label at each leaf. -/\ninductive MannaMandalTuraCographAdjacencyIntegrality.Cotree (V : Type) where\n  | leaf (v : V)\n  | union (left right : MannaMandalTuraCographAdjacencyIntegrality.Cotree V)\n  | join (left right : MannaMandalTuraCographAdjacencyIntegrality.Cotree V)\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → List V\n  | .leaf v => [v]\n  | .union left right =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves left ++\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves right\n  | .join left right =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves left ++\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.leaves right\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → V → V → Prop\n  | .leaf _, _, _ => False\n  | .union left right, u, v =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj left u v ∨\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj right u v\n  | .join left right, u, v =>\n      MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj left u v ∨\n        MannaMandalTuraCographAdjacencyIntegrality.Cotree.adj right u v ∨\n        (u ∈ left.leaves ∧ v ∈ right.leaves) ∨\n        (u ∈ right.leaves ∧ v ∈ left.leaves)\n\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.represents {V : Type}\n    (tree : MannaMandalTuraCographAdjacencyIntegrality.Cotree V) (G : SimpleGraph V) : Prop :=\n  tree.leaves.Nodup ∧ (∀ v, v ∈ tree.leaves) ∧\n    (∀ u v, G.Adj u v ↔ tree.adj u v)\n\n/-- The integer polynomial pair computed from the cotree labels. -/\ndef MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials {V : Type} :\n    MannaMandalTuraCographAdjacencyIntegrality.Cotree V → Polynomial ℤ × Polynomial ℤ\n  | .leaf _ => (Polynomial.X, 1)\n  | .union left right =>\n      let (p₁, q₁) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials left\n      let (p₂, q₂) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials right\n      (p₁ * p₂, q₁ * p₂ + p₁ * q₂)\n  | .join left right =>\n      let (p₁, q₁) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials left\n      let (p₂, q₂) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials right\n      (p₁ * p₂ - q₁ * q₂, q₁ * p₂ + p₁ * q₂ + 2 * q₁ * q₂)\n\ndef MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial (n : ℕ) :\n    Polynomial ℤ :=\n  let bound : ℤ := (n : ℤ) - 1\n  (Finset.prod (Finset.Icc (-bound) bound)\n    (fun k => Polynomial.X - Polynomial.C k)) ^ n\n\nnoncomputable def MannaMandalTuraCographAdjacencyIntegrality.adjacencyMatrix {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Matrix (Fin n) (Fin n) ℝ := by\n  classical\n  exact fun u v => if G.Adj u v then 1 else 0\n\ndef MannaMandalTuraCographAdjacencyIntegrality.adjacencyIntegral {n : ℕ}\n    (G : SimpleGraph (Fin n)) : Prop :=\n  ∀ lam : ℝ, (∃ v : Fin n → ℝ, v ≠ 0 ∧\n      (MannaMandalTuraCographAdjacencyIntegrality.adjacencyMatrix G).mulVec v = lam • v) →\n    ∃ k : ℤ, lam = (k : ℝ)\n\n/-- Open Problem 14.1, first sentence, in recursive cotree form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < n →\n    IsEmpty (SimpleGraph.Embedding (SimpleGraph.pathGraph 4) G) →\n    (MannaMandalTuraCographAdjacencyIntegrality.adjacencyIntegral G ↔\n      ∃ tree : MannaMandalTuraCographAdjacencyIntegrality.Cotree (Fin n),\n        tree.represents G ∧\n          tree.polynomials.1 ∣ MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial n)\n",
+    "state": "preparing",
+    "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
+  },
+  "target_id": "proposition"
+}
