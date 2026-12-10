@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142544-ECD8-MannaMandalTuraCographAdjacencyIntegrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite nonempty cograph on $n$ vertices. Give a necessary and sufficient characterization of the cographs whose adjacency eigenvalues are all integers. Prove the following criterion in terms of the cotree.\n\nFor a cotree $T$ of $G$, compute a pair $(p_T,q_T)\\in\\mathbb{Z}[x]^2$ from the leaves up. A leaf has pair $(x,1)$. If the children of an internal node have pairs $(p_1,q_1)$ and $(p_2,q_2)$, the pair at that node is\n$$\n\\begin{cases}\n(p_1p_2,\\ q_1p_2+p_1q_2), & \\text{disjoint union},\\\\\n(p_1p_2-q_1q_2,\\ q_1p_2+p_1q_2+2q_1q_2), & \\text{join}.\n\\end{cases}\n$$\nWriting $(p_T,q_T)$ for the pair at the root, prove that $G$ is adjacency-integral if and only if it has a cotree $T$ satisfying\n$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{in }\\mathbb{Z}[x].\n$$",
+          "title": "Adjacency-integral cographs (Manna–Mandal–Tura, Open Problem 14.1)",
+          "value": "The question asks for a structural criterion that recognizes exactly the adjacency-integral graphs throughout the cograph class. The recursive formulation treats both disjoint union and join and includes trees of arbitrary shape."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点的有限非空余图。给出邻接特征值全为整数的余图的充要刻画，并证明以下cotree 判据。\n\n对 $G$ 的一棵 cotree $T$，从叶向根计算多项式对 $(p_T,q_T)\\in\\mathbb{Z}[x]^2$。叶的多项式对为 $(x,1)$。若某内部节点的两个子节点对应 $(p_1,q_1)$ 和 $(p_2,q_2)$，则该节点对应\n$$\n\\begin{cases}\n(p_1p_2,\\ q_1p_2+p_1q_2), & \\text{无交并},\\\\\n(p_1p_2-q_1q_2,\\ q_1p_2+p_1q_2+2q_1q_2), & \\text{连接}.\n\\end{cases}\n$$\n以 $(p_T,q_T)$ 表示根节点的多项式对。证明 $G$ 邻接整谱当且仅当 $G$ 有一棵 cotree $T$ 满足\n$$\np_T(x)\\ \\mid\\ \\left(\\prod_{k=-(n-1)}^{n-1}(x-k)\\right)^{\\!n}\n\\quad\\text{在 }\\mathbb{Z}[x]\\text{ 中}.\n$$",
+          "title": "邻接整谱余图的刻画（Manna–Mandal–Tura 开放问题 14.1）",
+          "value": "原题要求在整个余图类中用结构判据准确识别邻接整谱图。递归判据同时处理无交并和连接，并允许任意形状的 cotree。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal",
+          "Fernando C. Tura"
+        ],
+        "locator": "§14, Open Problem 14.1, first sentence, printed p. 22.",
+        "path": "README.md",
+        "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the general classification. Allem and Tura established the sufficient balanced-cotree condition cited as Theorem 3.10. Chin, Flórez and Mukherjee gave the family-specific criterion cited as Theorem 3.11.",
+        "revision": "3660d5af408f36a78b76bea404a33c94e7c88c78",
+        "sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98"
+      },
+      "state": "preparing",
+      "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
+    }
+  }
 }
