@@ -33,11 +33,11 @@
         "locator": "§14, Open Problem 14.1, first sentence, printed p. 22.",
         "path": "README.md",
         "prior_credit": "Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the general classification. Allem and Tura established the sufficient balanced-cotree condition cited as Theorem 3.10. Chin, Flórez and Mukherjee gave the family-specific criterion cited as Theorem 3.11.",
-        "revision": "3660d5af408f36a78b76bea404a33c94e7c88c78",
-        "sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98"
+        "revision": "30e84c853bc666c5ad1abd0eb6fd12bde5139093",
+        "sha256": "219593fd0dd3f6d8c2a01599c099fcbb376b8682c18061a385d0f1729e36fc62"
       },
       "state": "preparing",
-      "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
+      "target_digest": "67f5db2f26591570ab7adf1ba8a852ad6076f1e7a3169305ecbbbc801e9578f0"
     }
   }
 }
