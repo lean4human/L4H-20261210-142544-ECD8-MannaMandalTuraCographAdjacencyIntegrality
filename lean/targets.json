@@ -24,6 +24,30 @@
           "value": "原题要求在整个余图类中用结构判据准确识别邻接整谱图。递归判据同时处理无交并和连接，并允许任意形状的 cotree。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the cotree is a leaf, both the first polynomial and the root bound polynomial are x, and the adjacency eigenvalue is zero. The frozen n > 0 restriction leaves the empty graph as the separately noted vacuous spectral case.",
+        "correspondence": {
+          "conclusion": "Adjacency integrality is equivalent to the existence of a representing cotree whose first recursively computed integer polynomial divides the displayed product raised to n.",
+          "correspondence": "Binary expansion preserves the union and join graph operations from the survey. The recurrence provides a way to compute the polynomial used in the divisibility test from the cotree alone. Its identification with the adjacency characteristic polynomial belongs to the proof.",
+          "definitions": "The survey defines cographs by induced P4 exclusion and by union and join. The target encodes these constructions with labelled binary trees and uses the real 0–1 adjacency matrix.",
+          "hypotheses": "For every positive natural n and simple graph on Fin n, the only graph hypothesis is the absence of an induced four-vertex path. The adjacency criterion accommodates disconnected graphs by disjoint union.",
+          "reviewer": "site-review-BJfEaklxk0sYdTzJtjLa2jf7C3LFwe8Kywcn_aLqfns",
+          "scope": "The target addresses the adjacency-integrality branch of the first sentence. The later questions use Laplacian, distance Laplacian, Seidel, ordinary distance or distance signless Laplacian spectra.",
+          "source_statement": "arXiv:2611.06981v1, printed page 22, asks in Open Problem 14.1 for a necessary and sufficient characterization of integral cographs. Definition 3.9 specifies adjacency eigenvalues."
+        },
+        "dependencies": "The graph premises use Mathlib simple graphs and their induced embeddings. The criterion uses real matrices and integer polynomials. A proof needs cotree existence, the characteristic-polynomial identity, the spectral radius bound, and the two divisibility implications.",
+        "domains": "The graph is finite, simple and undirected. The vertex labels range over Fin n, the eigenvalue and eigenvector entries are real, and the two recursively computed polynomials and divisibility witness are over the integers.",
+        "evidence": {
+          "audit_sha256": "4eb9633e7549d5b595de9282fefc2bf7cfc6db86a9daf34e3f5276b932ce47ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9fcec426fc82d5d1467d7ae01eb3f1a62febbf6676192ea74efa914cf820b7e3"
+        },
+        "nonvacuity": "The one-vertex graph has no induced four-vertex path. Two isolated vertices also satisfy the graph premise and can be represented by a union that gives first polynomial x squared.",
+        "preparer": "site-publication-3660d5af408f36a78b76bea404a33c94e7c88c78",
+        "reviewer": "site-review-BJfEaklxk0sYdTzJtjLa2jf7C3LFwe8Kywcn_aLqfns",
+        "source_sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98",
+        "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -36,7 +60,7 @@
         "revision": "3660d5af408f36a78b76bea404a33c94e7c88c78",
         "sha256": "0f5668573dc34b7c690ade5e37136e54678f7a7223dc6b80d6341d739050dd98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4fa78618be8d5910918be7f17391bf6f2dfda9ac097f39ede1fce70c082ca7a5"
     }
   }
