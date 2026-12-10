@@ -29,6 +29,33 @@ Use a binary presentation of a cotree. Each vertex of $G$ labels exactly one lea
 
 Theorem 3.10 gives an existing sufficient condition for the balanced-cotree family $T_G(a_1,\ldots,a_{r-1},0\mid 0,\ldots,0,a_r)$. Theorem 3.11 gives a necessary and sufficient criterion within particular families formed using a join of a union of two complete graphs with an edgeless graph.
 
+## Source attribution
+
+Authors: Pallabi Manna, Santanu Mandal, Fernando C. Tura
+
+Location: §14, Open Problem 14.1, first sentence, printed p. 22.
+
+Pallabi Manna, Santanu Mandal and Fernando C. Tura posed the general classification. Allem and Tura established the sufficient balanced-cotree condition cited as Theorem 3.10. Chin, Flórez and Mukherjee gave the family-specific criterion cited as Theorem 3.11.
+
+Previous manuscript commit: `3660d5af408f36a78b76bea404a33c94e7c88c78`
+
+## 中文题面
+
+设 $G$ 是有 $n$ 个顶点的有限非空余图。给出邻接特征值全为整数的余图的充要刻画，并证明以下cotree 判据。
+
+对 $G$ 的一棵 cotree $T$，从叶向根计算多项式对 $(p_T,q_T)\in\mathbb{Z}[x]^2$。叶的多项式对为 $(x,1)$。若某内部节点的两个子节点对应 $(p_1,q_1)$ 和 $(p_2,q_2)$，则该节点对应
+$$
+\begin{cases}
+(p_1p_2,\ q_1p_2+p_1q_2), & \text{无交并},\\
+(p_1p_2-q_1q_2,\ q_1p_2+p_1q_2+2q_1q_2), & \text{连接}.
+\end{cases}
+$$
+以 $(p_T,q_T)$ 表示根节点的多项式对。证明 $G$ 邻接整谱当且仅当 $G$ 有一棵 cotree $T$ 满足
+$$
+p_T(x)\ \mid\ \left(\prod_{k=-(n-1)}^{n-1}(x-k)\right)^{\!n}
+\quad\text{在 }\mathbb{Z}[x]\text{ 中}.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace

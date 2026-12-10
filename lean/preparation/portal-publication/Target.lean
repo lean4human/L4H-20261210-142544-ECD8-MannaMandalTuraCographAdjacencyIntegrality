@@ -34,7 +34,7 @@ def MannaMandalTuraCographAdjacencyIntegrality.Cotree.represents {V : Type}
     (∀ u v, G.Adj u v ↔ tree.adj u v)
 
 /-- The integer polynomial pair computed from the cotree labels. -/
-def MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials {V : Type} :
+noncomputable def MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials {V : Type} :
     MannaMandalTuraCographAdjacencyIntegrality.Cotree V → Polynomial ℤ × Polynomial ℤ
   | .leaf _ => (Polynomial.X, 1)
   | .union left right =>
@@ -46,7 +46,7 @@ def MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials {V : Type} :
       let (p₂, q₂) := MannaMandalTuraCographAdjacencyIntegrality.Cotree.polynomials right
       (p₁ * p₂ - q₁ * q₂, q₁ * p₂ + p₁ * q₂ + 2 * q₁ * q₂)
 
-def MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial (n : ℕ) :
+noncomputable def MannaMandalTuraCographAdjacencyIntegrality.integerRootBoundPolynomial (n : ℕ) :
     Polynomial ℤ :=
   let bound : ℤ := (n : ℤ) - 1
   (Finset.prod (Finset.Icc (-bound) bound)
