@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The manuscript makes the single empty graph an out-of-scope convention. Orders one through three automatically meet the path exclusion.",
+      "clause": "cograph-domain",
+      "conclusion": "For every graph satisfying these hypotheses the theorem must decide adjacency integrality by the cotree condition in both directions.",
+      "definitions": "Section 1.1 defines cographs by excluding an induced four-vertex path. SimpleGraph.Embedding preserves and reflects adjacency and is injective.",
+      "dependencies": "The source definition is in §1.1. Fin and the induced simple graph embedding are Mathlib objects. Connectedness is unnecessary for the adjacency matrix.",
+      "hypotheses": "The two hypotheses are positive vertex count and an empty induced P4 embedding type. Connectivity and balance impose no extra assumptions.",
+      "nonvacuity": "The one-vertex graph and edgeless graphs of every positive order satisfy the hypotheses. The domain also contains connected graphs with edges.",
+      "quantifiers": "The outer binders range over every natural n and every simple graph on Fin n. Every finite graph of size n admits such a relabelling.",
+      "scope_and_credit": "The authors ask for integral cographs in §3.5 and 14.1. Even under the §2 connected convention, adjacency integrality extends componentwise by block diagonalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single leaf represents the singleton graph. Disconnected graphs may have a union at the root, and repeated same-operation nodes allow binary refinement.",
+      "clause": "cotree-representation",
+      "conclusion": "The witness tree represents the very same graph as on the left. Its shape and operation labels may vary subject to that exact representation.",
+      "definitions": "Leaves carry labels. A union retains child adjacencies only. A join also adds cross edges in both directions. Representation checks exactly the original adjacency.",
+      "dependencies": "Section 1.1 gives the single-vertex union-join construction. Associativity of each operation lets a node of larger arity be refined into binary nodes.",
+      "hypotheses": "Nodup and coverage together label each vertex exactly once. They also force distinct labels across the two child trees at every internal node.",
+      "nonvacuity": "The leaf represents a one-vertex graph. Two leaves encode both the two-vertex edgeless graph by union and the two-vertex complete graph by join.",
+      "quantifiers": "The right side quantifies over one finite binary expression tree on the given vertex type. The leaf and adjacency requirements range over all vertices and pairs.",
+      "scope_and_credit": "The survey describes the reduced alternating cotree. The binary representation is a choice in this target and allows repetitions introduced by refinement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a leaf p=X and q=1. The two binary rules reproduce p=X² on the edgeless two-vertex graph and p=X²−1 on the two-vertex complete graph.",
+      "clause": "polynomial-recursion",
+      "conclusion": "The recursion computes both root polynomials for use in the criterion. The eventual divisor is the first coordinate of that pair.",
+      "definitions": "The leaf pair is (X,1). Union gives (p₁p₂,q₁p₂+p₁q₂), and join gives (p₁p₂−q₁q₂,q₁p₂+p₁q₂+2q₁q₂). Both coordinates lie in ℤ[X].",
+      "dependencies": "The three constructors determine the recursion. The characteristic-polynomial interpretation requires proof and is part of the mathematical work supporting the equivalence.",
+      "hypotheses": "Each branch uses the cotree constructor corresponding to its graph operation. The pair relies on integer polynomial arithmetic and the child pairs only.",
+      "nonvacuity": "The leaf and both internal constructors are represented by actual finite cographs, so each recursion branch is relevant to the criterion.",
+      "quantifiers": "Each subtree has a pair, and each internal node uses the recursively determined pairs of its two children. There are no free polynomial witnesses.",
+      "scope_and_credit": "The source asks for a criterion and supplies union and join as graph operations. These polynomial formulas are the formulation selected for the Lean4Human target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has the single eigenvalue zero. Disconnected graphs contribute the union of the spectra of their adjacency blocks.",
+      "clause": "adjacency-integrality",
+      "conclusion": "Every adjacency eigenvalue equals the real cast of some integer. This is precisely the left side of the characterization.",
+      "definitions": "The real matrix is 1 on adjacent vertex pairs and 0 otherwise. Mathlib mulVec and scalar multiplication encode the eigenvector equation.",
+      "dependencies": "The paper gives adjacency integrality in Definition 3.9. The real-symmetric spectral fact justifies the formal domain and the 0–1 entries specify the matrix.",
+      "hypotheses": "The vector must be nonzero. Symmetry follows from the undirected graph, so the real eigenpairs exhaust the adjacency spectrum.",
+      "nonvacuity": "A nonzero vector exists for the singleton eigenvalue zero. The condition checks actual eigenpairs, since the zero vector is excluded.",
+      "quantifiers": "For arbitrary real λ, the existence of any nonzero real vector on Fin n satisfying the eigenvector equation forces λ to be an integer.",
+      "scope_and_credit": "Manna, Mandal and Tura use adjacency integrality for the first sentence of 14.1. Other graph matrices are treated in independent clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one gives the product X to exponent one. For larger n the closed interval allows the endpoints and the exponent accounts for repeated roots.",
+      "clause": "bounded-product",
+      "conclusion": "The first root polynomial p_T divides the n-th power of the product. This direction of divisibility and the coefficient domain both match the manuscript.",
+      "definitions": "Finset.Icc on ℤ gives the inclusive index set, Polynomial.C embeds each integer coefficient, and the factor is X minus the embedded integer.",
+      "dependencies": "The eigenvalue bound and root multiplicities explain the interval and exponent. Relating roots of the monic p_T to the adjacency spectrum remains a proof obligation.",
+      "hypotheses": "The bound is computed after casting n to ℤ, with positive order required by the theorem. Divisibility is in Polynomial ℤ over the integers.",
+      "nonvacuity": "The divisor for a one-vertex tree is X, which divides the bound polynomial X at n=1. The criterion therefore has valid positive-order instances.",
+      "quantifiers": "For every allowed n the product ranges over all integer k from −(n−1) to n−1 inclusive. The exponent n applies to the entire product.",
+      "scope_and_credit": "The bounded product is the target formulation for the survey’s requested arithmetic characterization. The source states no particular product formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton is included. For disconnected graphs adjacency integrality is componentwise, and binary union nodes admit the combined graph.",
+      "clause": "full-characterization",
+      "conclusion": "Both implications are required. Integral graphs must have a witness tree passing the test, and any such witness forces all adjacency eigenvalues to be integers.",
+      "definitions": "The predicate adjacencyIntegral is paired with a representing tree whose first recursively computed polynomial divides the fixed integer polynomial for n.",
+      "dependencies": "The proof must connect the recursive cotree representation to the adjacency characteristic polynomial and prove the integer divisibility and spectrum implications in both directions.",
+      "hypotheses": "The hypotheses are exactly finite positive order, simple undirected graph structure and absence of induced P4. The manuscript includes disconnected graphs.",
+      "nonvacuity": "The equivalence tests a structural polynomial invariant computed from the tree without assuming integrality in the witness. Edgeless graphs furnish nonempty examples.",
+      "quantifiers": "The outer quantifiers are universal in n and G. The right side existentially binds a cotree for that same G with the stated arithmetic property.",
+      "scope_and_credit": "The external authors posed the full adjacency characterization. Theorem 3.10 gives sufficiency in the balanced family, while 3.11 gives a criterion within three special families.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd5840e8cef97bedc9bbeb4eedbccb2f1971d004aa4ce3785033f057ba3d5282",
+  "repository": "lean4human/L4H-20261210-142544-ECD8-MannaMandalTuraCographAdjacencyIntegrality",
+  "reviewer_operation": "site-review-j3CZqQIdsRbGkqi6ujQwQlXcs2LKLyyZlog-7TJPDv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of 14.1 on printed p. 22 and its restatement in §3.5 ask for the complete adjacency-integrality classification. The frozen manuscript and Lean cover every positive order, retain the cograph restriction, allow disconnected graphs, and ask for a biconditional with a concrete arithmetic test. Recursion and divisibility specify the chosen test. The distinct matrix questions in the following sentences are separately identifiable. Theorems 3.10 and 3.11 are prior results of restricted scope.",
+  "source_digest": "219593fd0dd3f6d8c2a01599c099fcbb376b8682c18061a385d0f1729e36fc62",
+  "target_id": "proposition"
+}
